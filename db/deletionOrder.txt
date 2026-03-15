@@ -1,0 +1,11 @@
+debts
+project_members
+friendships
+expense_splits
+expense_item_splits
+user_identity_providers
+device_tokens
+expense_items
+projects
+expenses
+users
