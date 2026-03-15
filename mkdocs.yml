@@ -1,0 +1,23 @@
+site_name: Settly Docs
+theme:
+  name: material
+  language: pl
+
+docs_dir: docs
+
+nav:
+  - Strona główna: index.md
+  - Baza danych:
+    - Schemat: db/README.md
+    - Tabele:
+      - users: db/public.users.md
+      - expenses: db/public.expenses.md
+      - expense_items: db/public.expense_items.md
+      - expense_splits: db/public.expense_splits.md
+      - expense_item_splits: db/public.expense_item_splits.md
+      - projects: db/public.projects.md
+      - project_members: db/public.project_members.md
+      - friendships: db/public.friendships.md
+      - debts: db/public.debts.md
+      - device_tokens: db/public.device_tokens.md
+      - user_identity_providers: db/public.user_identity_providers.md
