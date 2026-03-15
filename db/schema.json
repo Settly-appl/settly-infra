@@ -1,0 +1,1571 @@
+{
+  "name": "splitmatedb",
+  "tables": [
+    {
+      "name": "public.users",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator użytkownika"
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "nullable": false,
+          "comment": "Adres email użytkownika (unikalny)"
+        },
+        {
+          "name": "username",
+          "type": "varchar(50)",
+          "nullable": false,
+          "comment": "Nazwa użytkownika (unikalna)"
+        },
+        {
+          "name": "role",
+          "type": "varchar(50)",
+          "nullable": false,
+          "comment": "Rola użytkownika w systemie (np. USER, ADMIN)"
+        },
+        {
+          "name": "display_name",
+          "type": "varchar(50)",
+          "nullable": true,
+          "comment": "Wyświetlana nazwa użytkownika"
+        },
+        {
+          "name": "avatar_url",
+          "type": "varchar(500)",
+          "nullable": true,
+          "comment": "URL do zdjęcia profilowego użytkownika"
+        },
+        {
+          "name": "last_login",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "comment": "Data i czas ostatniego logowania"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "comment": "Data i czas utworzenia konta"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_pk",
+          "def": "CREATE UNIQUE INDEX users_pk ON public.users USING btree (id)",
+          "table": "public.users",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_unique",
+          "def": "CREATE UNIQUE INDEX users_unique ON public.users USING btree (email)",
+          "table": "public.users",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_unique_1",
+          "def": "CREATE UNIQUE INDEX users_unique_1 ON public.users USING btree (username)",
+          "table": "public.users",
+          "columns": [
+            "username"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "users_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "users_email_not_null",
+          "type": "n",
+          "def": "NOT NULL email",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_role_not_null",
+          "type": "n",
+          "def": "NOT NULL role",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "role"
+          ]
+        },
+        {
+          "name": "users_username_not_null",
+          "type": "n",
+          "def": "NOT NULL username",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "username"
+          ]
+        },
+        {
+          "name": "users_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "users_unique",
+          "type": "UNIQUE",
+          "def": "UNIQUE (email)",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_unique_1",
+          "type": "UNIQUE",
+          "def": "UNIQUE (username)",
+          "table": "public.users",
+          "referenced_table": "",
+          "columns": [
+            "username"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.user_identity_providers",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator wpisu dostawcy tożsamości"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Id użytkownika powiązanego z dostawcą tożsamości"
+        },
+        {
+          "name": "email",
+          "type": "varchar(255)",
+          "nullable": false,
+          "comment": "Adres email zwrócony przez dostawcę tożsamości"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(20)",
+          "nullable": false,
+          "comment": "Nazwa dostawcy tożsamości (np. GOOGLE, KEYCLOAK)"
+        },
+        {
+          "name": "provider_id",
+          "type": "varchar(255)",
+          "nullable": false,
+          "comment": "Identyfikator użytkownika nadany przez dostawcę tożsamości"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "comment": "Data i czas powiązania konta z dostawcą tożsamości"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "user_identity_providers_pk",
+          "def": "CREATE UNIQUE INDEX user_identity_providers_pk ON public.user_identity_providers USING btree (id)",
+          "table": "public.user_identity_providers",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "user_identity_providers_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "user_identity_providers_email_not_null",
+          "type": "n",
+          "def": "NOT NULL email",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "user_identity_providers_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "user_identity_providers_provider_id_not_null",
+          "type": "n",
+          "def": "NOT NULL provider_id",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "provider_id"
+          ]
+        },
+        {
+          "name": "user_identity_providers_provider_not_null",
+          "type": "n",
+          "def": "NOT NULL provider",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "provider"
+          ]
+        },
+        {
+          "name": "user_identity_providers_user_id_not_null",
+          "type": "n",
+          "def": "NOT NULL user_id",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "user_id"
+          ]
+        },
+        {
+          "name": "user_identity_providers_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+          "table": "public.user_identity_providers",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "user_identity_providers_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.user_identity_providers",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.device_tokens",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator tokenu urządzenia"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika powiązanego z tokenem"
+        },
+        {
+          "name": "token",
+          "type": "varchar(500)",
+          "nullable": false,
+          "comment": "Token urządzenia używany do powiadomień push (Firebase)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "comment": "Data i czas rejestracji tokenu"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "device_tokens_pk",
+          "def": "CREATE UNIQUE INDEX device_tokens_pk ON public.device_tokens USING btree (id)",
+          "table": "public.device_tokens",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "device_tokens_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.device_tokens",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "device_tokens_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.device_tokens",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "device_tokens_token_not_null",
+          "type": "n",
+          "def": "NOT NULL token",
+          "table": "public.device_tokens",
+          "referenced_table": "",
+          "columns": [
+            "token"
+          ]
+        },
+        {
+          "name": "device_tokens_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+          "table": "public.device_tokens",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "device_tokens_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.device_tokens",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.friendships",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator relacji znajomości"
+        },
+        {
+          "name": "requester_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, który wysłał zaproszenie do znajomych"
+        },
+        {
+          "name": "receiver_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, który otrzymał zaproszenie do znajomych"
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": false,
+          "comment": "Status relacji (np. PENDING, ACCEPTED, REJECTED)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "comment": "Data i czas wysłania zaproszenia"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "comment": "Data i czas ostatniej zmiany statusu relacji"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "friendships_pk",
+          "def": "CREATE UNIQUE INDEX friendships_pk ON public.friendships USING btree (id)",
+          "table": "public.friendships",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "friendships_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.friendships",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "friendships_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.friendships",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "friendships_status_not_null",
+          "type": "n",
+          "def": "NOT NULL status",
+          "table": "public.friendships",
+          "referenced_table": "",
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "friendships_updated_at_not_null",
+          "type": "n",
+          "def": "NOT NULL updated_at",
+          "table": "public.friendships",
+          "referenced_table": "",
+          "columns": [
+            "updated_at"
+          ]
+        },
+        {
+          "name": "friendships_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (requester_id) REFERENCES users(id)",
+          "table": "public.friendships",
+          "referenced_table": "users",
+          "columns": [
+            "requester_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "friendships_users_fk_1",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (receiver_id) REFERENCES users(id)",
+          "table": "public.friendships",
+          "referenced_table": "users",
+          "columns": [
+            "receiver_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "friendships_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.friendships",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.expenses",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator wydatku"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, który dodał wydatek"
+        },
+        {
+          "name": "project_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id projektu grupowego, do którego należy wydatek (opcjonalne)"
+        },
+        {
+          "name": "shop",
+          "type": "varchar(255)",
+          "nullable": true,
+          "comment": "Nazwa sklepu lub miejsca zakupu"
+        },
+        {
+          "name": "note",
+          "type": "varchar(500)",
+          "nullable": true,
+          "comment": "Dodatkowa notatka do wydatku"
+        },
+        {
+          "name": "total_amount",
+          "type": "numeric(10,2)",
+          "nullable": true,
+          "comment": "Łączna kwota wydatku"
+        },
+        {
+          "name": "scanned",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false",
+          "comment": "Czy wydatek został dodany przez skanowanie paragonu"
+        },
+        {
+          "name": "date",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "comment": "Data i czas dokonania zakupu"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "comment": "Data i czas dodania wydatku do systemu"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "expenses_pk",
+          "def": "CREATE UNIQUE INDEX expenses_pk ON public.expenses USING btree (id)",
+          "table": "public.expenses",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "expenses_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.expenses",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "expenses_date_not_null",
+          "type": "n",
+          "def": "NOT NULL date",
+          "table": "public.expenses",
+          "referenced_table": "",
+          "columns": [
+            "date"
+          ]
+        },
+        {
+          "name": "expenses_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.expenses",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expenses_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+          "table": "public.expenses",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expenses_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.expenses",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.expense_items",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator pozycji wydatku"
+        },
+        {
+          "name": "expense_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id wydatku, do którego należy pozycja"
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false,
+          "comment": "Nazwa produktu lub usługi"
+        },
+        {
+          "name": "price",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "comment": "Cena jednostkowa produktu"
+        },
+        {
+          "name": "quantity",
+          "type": "numeric(10,3)",
+          "nullable": false,
+          "default": "1",
+          "comment": "Ilość sztuk produktu"
+        },
+        {
+          "name": "category",
+          "type": "varchar(50)",
+          "nullable": true,
+          "comment": "Kategoria produktu (np. JEDZENIE, TRANSPORT)"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "expense_items_pk",
+          "def": "CREATE UNIQUE INDEX expense_items_pk ON public.expense_items USING btree (id)",
+          "table": "public.expense_items",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "expense_items_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.expense_items",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_items_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "public.expense_items",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "expense_items_price_not_null",
+          "type": "n",
+          "def": "NOT NULL price",
+          "table": "public.expense_items",
+          "referenced_table": "",
+          "columns": [
+            "price"
+          ]
+        },
+        {
+          "name": "expense_items_quantity_not_null",
+          "type": "n",
+          "def": "NOT NULL quantity",
+          "table": "public.expense_items",
+          "referenced_table": "",
+          "columns": [
+            "quantity"
+          ]
+        },
+        {
+          "name": "expense_items_expenses_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (expense_id) REFERENCES expenses(id)",
+          "table": "public.expense_items",
+          "referenced_table": "expenses",
+          "columns": [
+            "expense_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_items_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.expense_items",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.expense_splits",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator podziału wydatku"
+        },
+        {
+          "name": "expense_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id wydatku, który jest dzielony"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika biorącego udział w podziale"
+        },
+        {
+          "name": "split_type",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": "'\"equal\"'::character varying",
+          "comment": "Typ podziału (EQUAL - po równo, CUSTOM - niestandardowy, BY_ITEMS - po produktach)"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "comment": "Kwota przypadająca na danego użytkownika"
+        },
+        {
+          "name": "settled",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "comment": "Czy należność została rozliczona"
+        },
+        {
+          "name": "settled_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "comment": "Data i czas rozliczenia należności"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "newtable_pk",
+          "def": "CREATE UNIQUE INDEX newtable_pk ON public.expense_splits USING btree (id)",
+          "table": "public.expense_splits",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "expense_splits_amount_not_null",
+          "type": "n",
+          "def": "NOT NULL amount",
+          "table": "public.expense_splits",
+          "referenced_table": "",
+          "columns": [
+            "amount"
+          ]
+        },
+        {
+          "name": "expense_splits_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.expense_splits",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_splits_settled_not_null",
+          "type": "n",
+          "def": "NOT NULL settled",
+          "table": "public.expense_splits",
+          "referenced_table": "",
+          "columns": [
+            "settled"
+          ]
+        },
+        {
+          "name": "expense_splits_split_type_not_null",
+          "type": "n",
+          "def": "NOT NULL split_type",
+          "table": "public.expense_splits",
+          "referenced_table": "",
+          "columns": [
+            "split_type"
+          ]
+        },
+        {
+          "name": "newtable_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+          "table": "public.expense_splits",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "newtable_expenses_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (expense_id) REFERENCES expenses(id)",
+          "table": "public.expense_splits",
+          "referenced_table": "expenses",
+          "columns": [
+            "expense_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "newtable_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.expense_splits",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.expense_item_splits",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator przypisania produktu do użytkownika"
+        },
+        {
+          "name": "expense_item_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id pozycji wydatku przypisanej do użytkownika"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, któremu przypisano daną pozycję wydatku"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "expense_item_splits_pk",
+          "def": "CREATE UNIQUE INDEX expense_item_splits_pk ON public.expense_item_splits USING btree (id)",
+          "table": "public.expense_item_splits",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "expense_item_splits_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.expense_item_splits",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_item_splits_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+          "table": "public.expense_item_splits",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_item_splits_expense_items_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (expense_item_id) REFERENCES expense_items(id)",
+          "table": "public.expense_item_splits",
+          "referenced_table": "expense_items",
+          "columns": [
+            "expense_item_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "expense_item_splits_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.expense_item_splits",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.projects",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator projektu grupowego"
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false,
+          "comment": "Nazwa projektu (np. Wyjazd w góry, Impreza urodzinowa)"
+        },
+        {
+          "name": "description",
+          "type": "varchar(500)",
+          "nullable": true,
+          "comment": "Opis projektu"
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika będącego właścicielem projektu"
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": true,
+          "default": "'\"active\"'::character varying",
+          "comment": "Status projektu (ACTIVE - aktywny, SETTLED - rozliczony)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "comment": "Data i czas utworzenia projektu"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "comment": "Data i czas ostatniej modyfikacji projektu"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "projects_pk",
+          "def": "CREATE UNIQUE INDEX projects_pk ON public.projects USING btree (id)",
+          "table": "public.projects",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "projects_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.projects",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "projects_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.projects",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "projects_name_not_null",
+          "type": "n",
+          "def": "NOT NULL name",
+          "table": "public.projects",
+          "referenced_table": "",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "projects_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (owner_id) REFERENCES users(id)",
+          "table": "public.projects",
+          "referenced_table": "users",
+          "columns": [
+            "owner_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "projects_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.projects",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.project_members",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator członkostwa w projekcie"
+        },
+        {
+          "name": "project_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id projektu grupowego"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika będącego członkiem projektu"
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": "now()",
+          "comment": "Data i czas dołączenia użytkownika do projektu"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "project_members_pk",
+          "def": "CREATE UNIQUE INDEX project_members_pk ON public.project_members USING btree (id)",
+          "table": "public.project_members",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "project_members_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.project_members",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "project_members_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+          "table": "public.project_members",
+          "referenced_table": "users",
+          "columns": [
+            "user_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "project_members_projects_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (project_id) REFERENCES projects(id)",
+          "table": "public.project_members",
+          "referenced_table": "projects",
+          "columns": [
+            "project_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "project_members_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.project_members",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public.debts",
+      "type": "BASE TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "comment": "Unikalny identyfikator długu"
+        },
+        {
+          "name": "project_id",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id projektu, w ramach którego powstał dług"
+        },
+        {
+          "name": "from_user",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, który jest dłużnikiem"
+        },
+        {
+          "name": "to_user",
+          "type": "uuid",
+          "nullable": true,
+          "comment": "Id użytkownika, któremu należy się spłata"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "comment": "Kwota długu po zastosowaniu algorytmu minimalizacji transakcji"
+        },
+        {
+          "name": "settled",
+          "type": "boolean",
+          "nullable": true,
+          "default": "false",
+          "comment": "Czy dług został spłacony"
+        },
+        {
+          "name": "settled_at",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "comment": "Data i czas spłaty długu"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "comment": "Data i czas utworzenia wpisu o długu"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "debts_pk",
+          "def": "CREATE UNIQUE INDEX debts_pk ON public.debts USING btree (id)",
+          "table": "public.debts",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "debts_amount_not_null",
+          "type": "n",
+          "def": "NOT NULL amount",
+          "table": "public.debts",
+          "referenced_table": "",
+          "columns": [
+            "amount"
+          ]
+        },
+        {
+          "name": "debts_created_at_not_null",
+          "type": "n",
+          "def": "NOT NULL created_at",
+          "table": "public.debts",
+          "referenced_table": "",
+          "columns": [
+            "created_at"
+          ]
+        },
+        {
+          "name": "debts_id_not_null",
+          "type": "n",
+          "def": "NOT NULL id",
+          "table": "public.debts",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "debts_users_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (from_user) REFERENCES users(id)",
+          "table": "public.debts",
+          "referenced_table": "users",
+          "columns": [
+            "from_user"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "debts_users_fk_1",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (to_user) REFERENCES users(id)",
+          "table": "public.debts",
+          "referenced_table": "users",
+          "columns": [
+            "to_user"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "debts_projects_fk",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY (project_id) REFERENCES projects(id)",
+          "table": "public.debts",
+          "referenced_table": "projects",
+          "columns": [
+            "project_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "debts_pk",
+          "type": "PRIMARY KEY",
+          "def": "PRIMARY KEY (id)",
+          "table": "public.debts",
+          "referenced_table": "",
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "public.user_identity_providers",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.device_tokens",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.friendships",
+      "columns": [
+        "requester_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (requester_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.friendships",
+      "columns": [
+        "receiver_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (receiver_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.expenses",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "public.expense_items",
+      "columns": [
+        "expense_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.expenses",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (expense_id) REFERENCES expenses(id)"
+    },
+    {
+      "table": "public.expense_splits",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.expense_splits",
+      "columns": [
+        "expense_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.expenses",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (expense_id) REFERENCES expenses(id)"
+    },
+    {
+      "table": "public.expense_item_splits",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.expense_item_splits",
+      "columns": [
+        "expense_item_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.expense_items",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (expense_item_id) REFERENCES expense_items(id)"
+    },
+    {
+      "table": "public.projects",
+      "columns": [
+        "owner_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.project_members",
+      "columns": [
+        "user_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table": "public.project_members",
+      "columns": [
+        "project_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.projects",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (project_id) REFERENCES projects(id)"
+    },
+    {
+      "table": "public.debts",
+      "columns": [
+        "from_user"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (from_user) REFERENCES users(id)"
+    },
+    {
+      "table": "public.debts",
+      "columns": [
+        "to_user"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.users",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (to_user) REFERENCES users(id)"
+    },
+    {
+      "table": "public.debts",
+      "columns": [
+        "project_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "public.projects",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "zero_or_one",
+      "def": "FOREIGN KEY (project_id) REFERENCES projects(id)"
+    }
+  ],
+  "driver": {
+    "name": "postgres",
+    "database_version": "PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "meta": {
+      "current_schema": "public",
+      "search_paths": [
+        "postgres",
+        "public"
+      ],
+      "dict": {
+        "Functions": "Stored procedures and functions"
+      }
+    }
+  }
+}
